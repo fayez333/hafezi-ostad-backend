@@ -67,7 +67,6 @@ async def hafezi_websocket(websocket: WebSocket):
             if message.get("type") == "websocket.disconnect":
                 break
 
-            # টেক্সট বা JSON মেসেজ এলে
             if "text" in message and message["text"] is not None:
                 raw_text = message["text"]
                 try:
@@ -97,7 +96,6 @@ async def hafezi_websocket(websocket: WebSocket):
                         },
                     )
 
-            # বাইনারি অডিও বা ডেটা চাঙ্ক এলে
             elif "bytes" in message and message["bytes"] is not None:
                 audio_bytes = message["bytes"]
                 await manager.send_json(
